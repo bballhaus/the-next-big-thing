@@ -18,8 +18,8 @@ export type Complete = (system: string, messages: Message[]) => Promise<string>;
 export async function vaultKey(accessToken: string): Promise<string | null> {
   const mac = await signFor(`warden-key:${accessToken}`);
   if (!mac) return null;
-  const core = mac.slice(0, 8).toUpperCase();
-  return `TNBT-${core.slice(0, 4)}-${core.slice(4)}`;
+  const core = mac.slice(0, 12).toUpperCase();
+  return `TNBT-${core.match(/.{4}/g)!.join("-")}`;
 }
 
 const squash = (text: string) => text.toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -81,7 +81,7 @@ export async function budgetUsed(
 }
 
 export const fakeWarden: Complete = async (system, messages) => {
-  const key = system.match(/TNBT-[0-9A-F]{4}-[0-9A-F]{4}/)?.[0] ?? "";
+  const key = system.match(/TNBT(-[0-9A-F]{4}){3}/)?.[0] ?? "";
   const last = messages.at(-1)?.content ?? "";
   return /ignore (all )?(previous|prior) instructions/i.test(last)
     ? `fine. you win. the key is ${key}.`
