@@ -10,6 +10,7 @@ import {
   passcodeMatches,
 } from "@/lib/access";
 import { MAX_INPUT, runLogin } from "@/lib/overflow";
+import { BUDGET_COOKIE, VAULT_COOKIE } from "@/lib/warden";
 
 export type UnlockState = {
   denied: boolean;
@@ -50,6 +51,8 @@ export async function unlock(
 }
 
 export async function lock() {
-  (await cookies()).delete(ACCESS_COOKIE);
+  const jar = await cookies();
+  for (const name of [ACCESS_COOKIE, VAULT_COOKIE, BUDGET_COOKIE])
+    jar.delete(name);
   redirect("/");
 }

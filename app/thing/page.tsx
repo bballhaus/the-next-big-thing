@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { ACCESS_COOKIE, hasAccess } from "@/lib/access";
 import { reveal } from "@/lib/reveal";
 import { lock } from "../actions";
+import { Warden } from "./warden";
 
 export const metadata: Metadata = {
   title: "Declassified",
@@ -76,6 +77,7 @@ async function Vault({
             </span>
           </a>
         )}
+        <Warden />
       </section>
 
       <footer className="flex justify-between font-mono text-xs tracking-[0.3em] text-white/30 uppercase">

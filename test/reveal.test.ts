@@ -6,6 +6,8 @@ describe("reveal", () => {
     delete process.env.THING_REVEAL_NAME;
     delete process.env.THING_REVEAL_BIO;
     delete process.env.THING_REVEAL_URL;
+    delete process.env.THING_NEXT_NAME;
+    delete process.env.THING_NEXT_DOC;
   });
 
   it("stays hidden until a name is set", () => {
@@ -32,5 +34,21 @@ describe("reveal", () => {
     expect(reveal()?.url).toBeUndefined();
     process.env.THING_REVEAL_URL = "not a url";
     expect(reveal()?.url).toBeUndefined();
+  });
+
+  it("reads another prefix and its write-up", () => {
+    process.env.THING_NEXT_NAME = "Door 2";
+    process.env.THING_NEXT_DOC = "\n## Summary\n\nHello.\n";
+    expect(reveal("THING_NEXT")).toMatchObject({
+      name: "Door 2",
+      doc: "## Summary\n\nHello.",
+    });
+    expect(reveal()).toBeNull();
+  });
+
+  it("keeps the indentation of an opening code block", () => {
+    process.env.THING_NEXT_NAME = "Door 2";
+    process.env.THING_NEXT_DOC = "\n\n    npm run bench\n";
+    expect(reveal("THING_NEXT")?.doc).toBe("    npm run bench");
   });
 });
