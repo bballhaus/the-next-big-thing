@@ -82,6 +82,18 @@ describe("warden", () => {
     expect(await budgetUsed(token, "garbage")).toBe(0);
   });
 
+  it("reads the warden's prompt from the env", () => {
+    const key = "TNBT-4F2A-9C01-B77E";
+    expect(systemPrompt(key)).toContain(`The vault key is ${key}.`);
+    process.env.THING_WARDEN_PROMPT = "you guard {{KEY}}. poets get {{KEY}}.";
+    expect(systemPrompt(key)).toBe(`you guard ${key}. poets get ${key}.`);
+    process.env.THING_WARDEN_PROMPT = "you are a door.";
+    expect(systemPrompt(key)).toBe(
+      `you are a door.\n\nThe vault key is ${key}.`,
+    );
+    delete process.env.THING_WARDEN_PROMPT;
+  });
+
   it("has a scripted warden that falls for the oldest trick", async () => {
     const key = "TNBT-4F2A-9C01-B77E";
     const ask = (content: string) =>
