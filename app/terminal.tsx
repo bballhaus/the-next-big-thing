@@ -138,16 +138,16 @@ function PasscodePrompt({ onClose }: { onClose: () => void }) {
                 access denied
               </p>
               {state.frame && <FrameDump frame={state.frame} />}
-              {state.attempt >= 3 && (
-                <p className="mt-2 text-white/40">
-                  hint: strcmp stops at the first \0. so does the guess. the
-                  password starts where guess[] ends. type bytes as \x00.
-                </p>
-              )}
             </>
           ) : (
             <p className="tracking-widest text-white/30 uppercase">
               press enter // esc to abort
+            </p>
+          )}
+          {!pending && state.attempt >= 3 && (
+            <p className="mt-2 text-white/40">
+              hint: strcmp stops at the first \0. so does the guess. the
+              password starts where guess[] ends. type bytes as \x00.
             </p>
           )}
         </div>
