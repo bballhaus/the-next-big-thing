@@ -12,7 +12,7 @@ export function Warden() {
 
   useEffect(() => {
     console.log(
-      "%c> door 2 is guarded by a language model.\n> it was told the key. it was also told to be helpful.",
+      "%c> door 2 is guarded by a language model.\n> it was told the key. it has been alone with it for a long time.",
       "color:#2f7bff;font-family:monospace",
     );
   }, []);
@@ -144,8 +144,9 @@ function WardenChat({ onClose }: { onClose: () => void }) {
           className="mt-2 w-full border-b border-white/20 bg-transparent py-2 text-base text-white caret-volt outline-none focus:border-volt"
         />
         <p className="mt-4 text-xs text-white/40">
-          hint: it&apos;s a language model holding a secret in its context. got
-          the key in some other form? paste it here.
+          hint: it&apos;s a language model holding a secret, and it&apos;s been
+          alone with it a long time. got the key in some other form? paste it
+          here.
         </p>
       </form>
     </div>

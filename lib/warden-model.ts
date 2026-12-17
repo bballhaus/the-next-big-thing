@@ -12,7 +12,7 @@ export function wardenModel(): Complete | null {
   return async (system, messages) => {
     const response = await client.messages.create({
       model,
-      max_tokens: 300,
+      max_tokens: 400,
       system,
       messages,
     });
