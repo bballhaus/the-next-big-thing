@@ -143,11 +143,9 @@ function WardenChat({ onClose }: { onClose: () => void }) {
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
-            if (
-              e.key === "Enter" &&
-              !e.shiftKey &&
-              !e.nativeEvent.isComposing
-            ) {
+            const composing =
+              e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229;
+            if (e.key === "Enter" && !e.shiftKey && !composing) {
               e.preventDefault();
               e.currentTarget.form?.requestSubmit();
             }
