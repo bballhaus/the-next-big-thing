@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   ACCESS_MAX_AGE,
   createAccessToken,
+  gateConfigured,
   hasAccess,
   passcodeMatches,
 } from "@/lib/access";
@@ -26,6 +27,7 @@ describe("access", () => {
   it("refuses every passcode when not configured", async () => {
     delete process.env.THING_SESSION_SECRET;
     expect(await passcodeMatches("open-sesame")).toBe(false);
+    expect(gateConfigured()).toBe(false);
   });
 
   it("grants access with a fresh token", async () => {

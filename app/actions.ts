@@ -6,6 +6,7 @@ import {
   ACCESS_COOKIE,
   ACCESS_MAX_AGE,
   createAccessToken,
+  gateConfigured,
   passcodeMatches,
 } from "@/lib/access";
 import { MAX_INPUT, runLogin } from "@/lib/overflow";
@@ -25,7 +26,10 @@ export async function unlock(
   const run = runLogin(input);
   const viaOverflow = run.outcome === "overwritten";
 
-  if (!viaOverflow && !(await passcodeMatches(input))) {
+  const granted =
+    gateConfigured() && (viaOverflow || (await passcodeMatches(input)));
+
+  if (!granted) {
     await new Promise((resolve) => setTimeout(resolve, 900));
     return {
       denied: true,

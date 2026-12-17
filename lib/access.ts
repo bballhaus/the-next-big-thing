@@ -37,6 +37,10 @@ function config() {
   return passcode && secret ? { passcode, secret } : null;
 }
 
+export function gateConfigured(): boolean {
+  return config() !== null;
+}
+
 export async function passcodeMatches(input: string): Promise<boolean> {
   const c = config();
   if (!c) return false;
