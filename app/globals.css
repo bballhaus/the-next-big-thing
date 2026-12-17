@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-acid: #c6ff00;
+  --color-volt: #2f7bff;
   --color-blood: #ff003c;
   --color-ice: #00f0ff;
   --font-sans: var(--font-geist-sans);
@@ -15,7 +15,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-acid);
+  background: var(--color-volt);
   color: #000;
 }
 

@@ -28,7 +28,7 @@ export function Terminal() {
   useEffect(() => {
     console.log(
       "%c> core dumped. someone left login.c on the server.\n> find the cursor. read the source. 16 bytes is not a lot.",
-      "color:#c6ff00;font-family:monospace",
+      "color:#2f7bff;font-family:monospace",
     );
   }, []);
 
@@ -40,7 +40,7 @@ export function Terminal() {
           type="button"
           aria-label="Enter passcode"
           onClick={() => setOpen(true)}
-          className="cursor-blink ml-1 inline-block cursor-default text-acid outline-none focus-visible:ring-1 focus-visible:ring-acid"
+          className="cursor-blink ml-1 inline-block cursor-default text-volt outline-none focus-visible:ring-1 focus-visible:ring-volt"
         >
           _
         </button>
@@ -83,26 +83,26 @@ function PasscodePrompt({ onClose }: { onClose: () => void }) {
         ref={formRef}
         action={formAction}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl border border-acid/40 bg-black p-6 font-mono text-sm shadow-[0_0_40px_-10px] shadow-acid/40"
+        className="w-full max-w-2xl border border-volt/40 bg-black p-6 font-mono text-sm shadow-[0_0_40px_-10px] shadow-volt/40"
       >
         <div className="mb-4 flex justify-between text-xs tracking-[0.3em] text-white/40 uppercase">
           <span>tnbt secure shell // v0.1</span>
           <button
             type="button"
             onClick={() => setShowSource((s) => !s)}
-            className="tracking-[0.3em] uppercase hover:text-acid"
+            className="tracking-[0.3em] uppercase hover:text-volt"
           >
             $ cat login.c
           </button>
         </div>
         {showSource && (
-          <pre className="mb-4 overflow-x-auto border-l border-acid/30 pl-3 text-xs leading-relaxed text-white/60">
+          <pre className="mb-4 overflow-x-auto border-l border-volt/30 pl-3 text-xs leading-relaxed text-white/60">
             {SOURCE}
             {"\n\n"}
             <span className="text-white/40">{GDB}</span>
           </pre>
         )}
-        <label htmlFor="passcode" className="block text-acid">
+        <label htmlFor="passcode" className="block text-volt">
           &gt; enter passcode:
         </label>
         <input
@@ -117,7 +117,7 @@ function PasscodePrompt({ onClose }: { onClose: () => void }) {
           value={guess}
           onChange={(e) => setGuess(e.target.value)}
           disabled={pending}
-          className="mt-2 w-full border-b border-white/20 bg-transparent py-2 text-base tracking-wider text-white caret-acid outline-none focus:border-acid"
+          className="mt-2 w-full border-b border-white/20 bg-transparent py-2 text-base tracking-wider text-white caret-volt outline-none focus:border-volt"
         />
         <div className="mt-4 min-h-5 text-xs" aria-live="polite">
           {pending ? (

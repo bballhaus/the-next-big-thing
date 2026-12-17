@@ -37,7 +37,7 @@ async function Vault({
       <header className="flex justify-between font-mono text-xs tracking-[0.3em] text-white/40 uppercase">
         <span>tnbt // file 001</span>
         <span className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-acid" />
+          <span className="h-2 w-2 rounded-full bg-volt" />
           clearance: {forged ? "forged" : "confirmed"}
         </span>
       </header>
@@ -45,7 +45,7 @@ async function Vault({
       <section className="flex flex-col gap-8">
         <p className="font-mono text-sm tracking-[0.3em] text-white/50 uppercase">
           {forged && (
-            <span className="text-acid">
+            <span className="text-volt">
               &gt; password overwritten. nice overflow.
               <br />
             </span>
@@ -55,7 +55,7 @@ async function Vault({
             : "> clearance verified"}
         </p>
         <h1
-          className="glitch text-[clamp(3rem,12vw,10rem)] leading-[0.85] font-black tracking-tighter text-acid uppercase"
+          className="glitch text-[clamp(3rem,12vw,10rem)] leading-[0.85] font-black tracking-tighter text-volt uppercase"
           data-text={headline}
         >
           {headline}
@@ -68,7 +68,7 @@ async function Vault({
         {who?.url && (
           <a
             href={who.url}
-            className="group w-fit border border-acid px-6 py-3 font-mono text-sm tracking-[0.3em] text-acid uppercase transition-colors hover:bg-acid hover:text-black"
+            className="group w-fit border border-volt px-6 py-3 font-mono text-sm tracking-[0.3em] text-volt uppercase transition-colors hover:bg-volt hover:text-black"
           >
             enter {who.label}{" "}
             <span className="inline-block transition-transform group-hover:translate-x-1">
