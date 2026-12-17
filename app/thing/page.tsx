@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { ACCESS_COOKIE, hasAccess } from "@/lib/access";
 import { reveal } from "@/lib/reveal";
 import { lock } from "../actions";
@@ -24,6 +25,7 @@ async function Vault({
 }: {
   searchParams: PageProps<"/thing">["searchParams"];
 }) {
+  await connection();
   const token = (await cookies()).get(ACCESS_COOKIE)?.value;
   if (!(await hasAccess(token))) redirect("/");
   const forged = (await searchParams).via === "overflow";
