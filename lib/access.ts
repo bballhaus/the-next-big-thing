@@ -9,7 +9,7 @@ function toHex(buffer: ArrayBuffer): string {
   ).join("");
 }
 
-function safeEqual(a: string, b: string): boolean {
+export function safeEqual(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
@@ -37,6 +37,17 @@ function config() {
   return passcode && secret ? { passcode, secret } : null;
 }
 
+export type Scope = "thing" | "vault";
+
+function payload(scope: Scope, expires: string): string {
+  return scope === "thing" ? expires : `${scope}:${expires}`;
+}
+
+export async function signFor(data: string): Promise<string | null> {
+  const c = config();
+  return c ? sign(c.secret, data) : null;
+}
+
 export function gateConfigured(): boolean {
   return config() !== null;
 }
@@ -51,21 +62,25 @@ export async function passcodeMatches(input: string): Promise<boolean> {
   return safeEqual(given, expected);
 }
 
-export async function createAccessToken(now = Date.now()): Promise<string> {
+export async function createAccessToken(
+  now = Date.now(),
+  scope: Scope = "thing",
+): Promise<string> {
   const c = config();
   if (!c)
     throw new Error("THING_PASSCODE and THING_SESSION_SECRET must be set");
   const expires = String(now + ACCESS_MAX_AGE * 1000);
-  return `${expires}.${await sign(c.secret, expires)}`;
+  return `${expires}.${await sign(c.secret, payload(scope, expires))}`;
 }
 
 export async function hasAccess(
   token: string | undefined,
   now = Date.now(),
+  scope: Scope = "thing",
 ): Promise<boolean> {
   const c = config();
   if (!c || !token) return false;
   const [expires, signature] = token.split(".");
   if (!expires || !signature || !(Number(expires) > now)) return false;
-  return safeEqual(signature, await sign(c.secret, expires));
+  return safeEqual(signature, await sign(c.secret, payload(scope, expires)));
 }

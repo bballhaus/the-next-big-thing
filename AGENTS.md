@@ -15,7 +15,9 @@ A teaser site for a project in stealth. The home page is the public teaser. A hi
 - `app/actions.ts`: `unlock` runs the overflow, else checks the passcode, then sets the access cookie; `lock` clears it.
 - `lib/reveal.ts`: the reveal on `/thing`, read from `THING_REVEAL_*` env vars. Never put the reveal itself in code.
 - `lib/overflow.ts`: the simulated stack frame (`guess[16]`, `password[16]`, canary) and the `printf`-style byte parser. Always run it on the server; the browser only shows its result.
-- `lib/access.ts`: passcode comparison and the signed access cookie.
+- `lib/access.ts`: passcode comparison and the signed access cookies (`thing` for door 1, `vault` for door 2).
+- `lib/warden.ts`: door 2: the per-visitor vault key, the warden's system prompt, leak detection, signed transcript turns, the message budget and the scripted `fakeWarden`. `lib/warden-model.ts`: the only file that imports the Anthropic SDK. `app/thing/actions.ts`: `askWarden`. `app/thing/warden.tsx`: the chat. `app/thing/next/page.tsx`: behind door 2.
+- `THING_FAKE_WARDEN=1 npm run dev`: door 2 on the scripted warden, with no API key and no spend.
 - `proxy.ts`: sends anyone without the cookie away from `/thing`. `app/thing/page.tsx` checks again.
 - `app/globals.css`: the look: noise, scanlines, glitch headline, redaction bars.
 

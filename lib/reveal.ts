@@ -5,11 +5,11 @@ export type Reveal = {
   label?: string;
 };
 
-export function reveal(): Reveal | null {
-  const name = process.env.THING_REVEAL_NAME?.trim();
+export function reveal(prefix = "THING_REVEAL"): Reveal | null {
+  const name = process.env[`${prefix}_NAME`]?.trim();
   if (!name) return null;
-  const bio = process.env.THING_REVEAL_BIO?.trim() || undefined;
-  const raw = process.env.THING_REVEAL_URL?.trim();
+  const bio = process.env[`${prefix}_BIO`]?.trim() || undefined;
+  const raw = process.env[`${prefix}_URL`]?.trim();
   let url: URL | undefined;
   try {
     url = raw ? new URL(raw) : undefined;
