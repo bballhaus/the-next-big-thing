@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { ACCESS_COOKIE, hasAccess } from "@/lib/access";
 import { reveal } from "@/lib/reveal";
 import { VAULT_COOKIE } from "@/lib/warden";
@@ -65,6 +67,11 @@ async function Vault() {
               &rarr;
             </span>
           </a>
+        )}
+        {next?.doc && (
+          <article className="doc max-w-3xl border-t border-white/10 pt-8 font-mono text-sm leading-relaxed text-white/70">
+            <Markdown remarkPlugins={[remarkGfm]}>{next.doc}</Markdown>
+          </article>
         )}
       </section>
 

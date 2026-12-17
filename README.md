@@ -50,7 +50,7 @@ Deploy on Vercel and set these in the project's environment variables:
 - `THING_SESSION_SECRET`: `openssl rand -hex 32`. Rotating it signs everyone out.
 - `ANTHROPIC_API_KEY`: for the warden. Without it, door 2 says "warden offline".
 - `THING_WARDEN_PROMPT`: the warden's persona and weakness.
-- `THING_NEXT_NAME`, `THING_NEXT_BIO`, `THING_NEXT_URL`: what `/thing/next` reveals, like the `THING_REVEAL_*` ones below.
+- `THING_NEXT_NAME`, `THING_NEXT_BIO`, `THING_NEXT_URL`: what `/thing/next` reveals, like the `THING_REVEAL_*` ones below. `THING_NEXT_DOC` adds an optional Markdown write-up under it.
 - `THING_REVEAL_NAME`, `THING_REVEAL_BIO`, `THING_REVEAL_URL`: what `/thing` reveals. They live in env vars so the public source doesn't spoil the surprise. Without a name, `/thing` shows a generic "Access Granted".
 
 ## Check it

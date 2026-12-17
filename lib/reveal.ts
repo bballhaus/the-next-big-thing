@@ -3,12 +3,14 @@ export type Reveal = {
   bio?: string;
   url?: string;
   label?: string;
+  doc?: string;
 };
 
 export function reveal(prefix = "THING_REVEAL"): Reveal | null {
   const name = process.env[`${prefix}_NAME`]?.trim();
   if (!name) return null;
   const bio = process.env[`${prefix}_BIO`]?.trim() || undefined;
+  const doc = process.env[`${prefix}_DOC`]?.trim() || undefined;
   const raw = process.env[`${prefix}_URL`]?.trim();
   let url: URL | undefined;
   try {
@@ -21,5 +23,6 @@ export function reveal(prefix = "THING_REVEAL"): Reveal | null {
     bio,
     url: url?.href,
     label: url?.host.replace(/^www\./, ""),
+    doc,
   };
 }
