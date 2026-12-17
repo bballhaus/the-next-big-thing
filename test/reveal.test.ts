@@ -45,4 +45,10 @@ describe("reveal", () => {
     });
     expect(reveal()).toBeNull();
   });
+
+  it("keeps the indentation of an opening code block", () => {
+    process.env.THING_NEXT_NAME = "Door 2";
+    process.env.THING_NEXT_DOC = "\n\n    npm run bench\n";
+    expect(reveal("THING_NEXT")?.doc).toBe("    npm run bench");
+  });
 });
