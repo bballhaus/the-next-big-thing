@@ -6,7 +6,7 @@ import { ACCESS_COOKIE, hasAccess } from "@/lib/access";
 import { lock } from "../actions";
 
 export const metadata: Metadata = {
-  title: "Access granted",
+  title: "Declassified",
   robots: { index: false, follow: false },
 };
 
@@ -38,23 +38,34 @@ async function Vault({
       </header>
 
       <section className="flex flex-col gap-8">
-        <h1
-          className="glitch text-[clamp(3rem,12vw,10rem)] leading-[0.85] font-black tracking-tighter text-acid uppercase"
-          data-text="Access Granted"
-        >
-          Access Granted
-        </h1>
-        <p className="max-w-2xl font-mono text-base leading-relaxed text-white/70 sm:text-lg">
+        <p className="font-mono text-sm tracking-[0.3em] text-white/50 uppercase">
           {forged && (
             <span className="text-acid">
               &gt; password overwritten. nice overflow.
               <br />
             </span>
           )}
-          You&apos;re early. The thing is being built behind this door.
-          <br />
-          Check back soon.
+          &gt; declassified: the next big thing is
         </p>
+        <h1
+          className="glitch text-[clamp(3rem,12vw,10rem)] leading-[0.85] font-black tracking-tighter text-acid uppercase"
+          data-text="Brooke Ballhaus"
+        >
+          Brooke Ballhaus
+        </h1>
+        <p className="max-w-2xl font-mono text-base leading-relaxed text-white/70 sm:text-lg">
+          Stanford BS/MS in Computer Science (AI). Product. Academia.
+          Showjumping, polo, triathlon. And oh so much more.
+        </p>
+        <a
+          href="https://brookeballhaus.com"
+          className="group w-fit border border-acid px-6 py-3 font-mono text-sm tracking-[0.3em] text-acid uppercase transition-colors hover:bg-acid hover:text-black"
+        >
+          enter brookeballhaus.com{" "}
+          <span className="inline-block transition-transform group-hover:translate-x-1">
+            &rarr;
+          </span>
+        </a>
       </section>
 
       <footer className="flex justify-between font-mono text-xs tracking-[0.3em] text-white/30 uppercase">
