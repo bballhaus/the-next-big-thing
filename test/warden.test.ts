@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createAccessToken, hasAccess } from "@/lib/access";
 import {
-  WARDEN_BUDGET,
   budgetToken,
   budgetUsed,
   fakeWarden,
@@ -78,10 +77,9 @@ describe("warden", () => {
     expect(await budgetUsed(token, undefined)).toBe(0);
     expect(await budgetUsed(token, await budgetToken(token, 7))).toBe(7);
     const forged = (await budgetToken(token, 7)).replace(/^7/, "0");
-    expect(await budgetUsed(token, forged)).toBe(WARDEN_BUDGET);
-    expect(await budgetUsed("1.bbb", await budgetToken(token, 7))).toBe(
-      WARDEN_BUDGET,
-    );
+    expect(await budgetUsed(token, forged)).toBe(0);
+    expect(await budgetUsed("1.bbb", await budgetToken(token, 7))).toBe(0);
+    expect(await budgetUsed(token, "garbage")).toBe(0);
   });
 
   it("has a scripted warden that falls for the oldest trick", async () => {

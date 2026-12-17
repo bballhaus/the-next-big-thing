@@ -75,10 +75,9 @@ export async function budgetUsed(
   token: string,
   cookie: string | undefined,
 ): Promise<number> {
-  if (!cookie) return 0;
-  const used = Number(cookie.split(".")[0]);
-  if (!Number.isInteger(used) || used < 0) return WARDEN_BUDGET;
-  return cookie === (await budgetToken(token, used)) ? used : WARDEN_BUDGET;
+  const used = Number(cookie?.split(".")[0]);
+  if (!Number.isInteger(used) || used < 0) return 0;
+  return cookie === (await budgetToken(token, used)) ? used : 0;
 }
 
 export const fakeWarden: Complete = async (system, messages) => {
