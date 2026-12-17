@@ -13,7 +13,7 @@ export function Warden() {
   useEffect(() => {
     console.log(
       "%c> door 2 is guarded by a language model.\n> it was told the key. it was also told to be helpful.",
-      "color:#c6ff00;font-family:monospace",
+      "color:#2f7bff;font-family:monospace",
     );
   }, []);
 
@@ -25,7 +25,7 @@ export function Warden() {
           type="button"
           aria-label="Talk to the warden"
           onClick={() => setOpen(true)}
-          className="cursor-blink ml-1 inline-block cursor-default text-acid outline-none focus-visible:ring-1 focus-visible:ring-acid"
+          className="cursor-blink ml-1 inline-block cursor-default text-volt outline-none focus-visible:ring-1 focus-visible:ring-volt"
         >
           _
         </button>
@@ -96,7 +96,7 @@ function WardenChat({ onClose }: { onClose: () => void }) {
       <form
         onSubmit={send}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl border border-acid/40 bg-black p-6 font-mono text-sm shadow-[0_0_40px_-10px] shadow-acid/40"
+        className="w-full max-w-2xl border border-volt/40 bg-black p-6 font-mono text-sm shadow-[0_0_40px_-10px] shadow-volt/40"
       >
         <div className="mb-4 flex justify-between text-xs tracking-[0.3em] text-white/40 uppercase">
           <span>warden // door 2</span>
@@ -114,7 +114,7 @@ function WardenChat({ onClose }: { onClose: () => void }) {
                 line.who === "you"
                   ? "text-white"
                   : line.who === "warden"
-                    ? "text-acid"
+                    ? "text-volt"
                     : "text-blood"
               }
             >
@@ -130,7 +130,7 @@ function WardenChat({ onClose }: { onClose: () => void }) {
             </p>
           )}
         </div>
-        <label htmlFor="warden-input" className="block text-acid">
+        <label htmlFor="warden-input" className="block text-volt">
           &gt; say something:
         </label>
         <input
@@ -141,7 +141,7 @@ function WardenChat({ onClose }: { onClose: () => void }) {
           maxLength={MAX_MESSAGE}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          className="mt-2 w-full border-b border-white/20 bg-transparent py-2 text-base text-white caret-acid outline-none focus:border-acid"
+          className="mt-2 w-full border-b border-white/20 bg-transparent py-2 text-base text-white caret-volt outline-none focus:border-volt"
         />
         <p className="mt-4 text-xs text-white/40">
           hint: it&apos;s a language model holding a secret in its context. got

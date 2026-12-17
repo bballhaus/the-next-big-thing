@@ -45,7 +45,7 @@ async function Vault() {
           &gt; warden compromised. the actual next big thing is
         </p>
         <h1
-          className="glitch text-[clamp(3rem,12vw,10rem)] leading-[0.85] font-black tracking-tighter text-acid uppercase"
+          className="glitch text-[clamp(3rem,12vw,10rem)] leading-[0.85] font-black tracking-tighter text-volt uppercase"
           data-text={headline}
         >
           {headline}
@@ -58,7 +58,7 @@ async function Vault() {
         {next?.url && (
           <a
             href={next.url}
-            className="group w-fit border border-acid px-6 py-3 font-mono text-sm tracking-[0.3em] text-acid uppercase transition-colors hover:bg-acid hover:text-black"
+            className="group w-fit border border-volt px-6 py-3 font-mono text-sm tracking-[0.3em] text-volt uppercase transition-colors hover:bg-volt hover:text-black"
           >
             enter {next.label}{" "}
             <span className="inline-block transition-transform group-hover:translate-x-1">
