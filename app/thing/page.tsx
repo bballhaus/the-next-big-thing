@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { ACCESS_COOKIE, hasAccess } from "@/lib/access";
+import { reveal } from "@/lib/reveal";
 import { lock } from "../actions";
 
 export const metadata: Metadata = {
@@ -26,6 +27,8 @@ async function Vault({
   const token = (await cookies()).get(ACCESS_COOKIE)?.value;
   if (!(await hasAccess(token))) redirect("/");
   const forged = (await searchParams).via === "overflow";
+  const who = reveal();
+  const headline = who?.name ?? "Access Granted";
 
   return (
     <main className="relative flex min-h-screen flex-col justify-between overflow-hidden px-6 py-8 sm:px-12 sm:py-10">
@@ -45,27 +48,32 @@ async function Vault({
               <br />
             </span>
           )}
-          &gt; declassified: the next big thing is
+          {who
+            ? "> declassified: the next big thing is"
+            : "> clearance verified"}
         </p>
         <h1
           className="glitch text-[clamp(3rem,12vw,10rem)] leading-[0.85] font-black tracking-tighter text-acid uppercase"
-          data-text="Brooke Ballhaus"
+          data-text={headline}
         >
-          Brooke Ballhaus
+          {headline}
         </h1>
         <p className="max-w-2xl font-mono text-base leading-relaxed text-white/70 sm:text-lg">
-          Stanford BS/MS in Computer Science (AI). Product. Academia.
-          Showjumping, polo, triathlon. And oh so much more.
+          {who
+            ? who.bio
+            : "You're early. The thing is being built behind this door. Check back soon."}
         </p>
-        <a
-          href="https://brookeballhaus.com"
-          className="group w-fit border border-acid px-6 py-3 font-mono text-sm tracking-[0.3em] text-acid uppercase transition-colors hover:bg-acid hover:text-black"
-        >
-          enter brookeballhaus.com{" "}
-          <span className="inline-block transition-transform group-hover:translate-x-1">
-            &rarr;
-          </span>
-        </a>
+        {who?.url && (
+          <a
+            href={who.url}
+            className="group w-fit border border-acid px-6 py-3 font-mono text-sm tracking-[0.3em] text-acid uppercase transition-colors hover:bg-acid hover:text-black"
+          >
+            enter {who.label}{" "}
+            <span className="inline-block transition-transform group-hover:translate-x-1">
+              &rarr;
+            </span>
+          </a>
+        )}
       </section>
 
       <footer className="flex justify-between font-mono text-xs tracking-[0.3em] text-white/30 uppercase">

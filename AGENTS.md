@@ -13,6 +13,7 @@ A teaser site for a project in stealth. The home page is the public teaser. A hi
 
 - `app/page.tsx`: the teaser. `app/terminal.tsx`: the hidden cursor button and the passcode prompt.
 - `app/actions.ts`: `unlock` runs the overflow, else checks the passcode, then sets the access cookie; `lock` clears it.
+- `lib/reveal.ts`: the reveal on `/thing`, read from `THING_REVEAL_*` env vars. Never put the reveal itself in code.
 - `lib/overflow.ts`: the simulated stack frame (`guess[16]`, `password[16]`, canary) and the `printf`-style byte parser. Always run it on the server; the browser only shows its result.
 - `lib/access.ts`: passcode comparison and the signed access cookie.
 - `proxy.ts`: sends anyone without the cookie away from `/thing`. `app/thing/page.tsx` checks again.

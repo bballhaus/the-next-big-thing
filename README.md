@@ -35,7 +35,11 @@ An overflow only lets that visitor in. It never changes `THING_PASSCODE`.
 
 ## Deploy
 
-Deploy on Vercel and set `THING_PASSCODE` and `THING_SESSION_SECRET` (`openssl rand -hex 32`) in the project's environment variables. Rotating the secret signs everyone out.
+Deploy on Vercel and set these in the project's environment variables:
+
+- `THING_PASSCODE`: long and random (`openssl rand -base64 24`). Wrong guesses are slowed but not capped, so length is the defense.
+- `THING_SESSION_SECRET`: `openssl rand -hex 32`. Rotating it signs everyone out.
+- `THING_REVEAL_NAME`, `THING_REVEAL_BIO`, `THING_REVEAL_URL`: what `/thing` reveals. They live in env vars so the public source doesn't spoil the surprise. Without a name, `/thing` shows a generic "Access Granted".
 
 ## Check it
 
