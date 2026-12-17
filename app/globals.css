@@ -228,6 +228,9 @@ body {
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
+.doc pre {
+  overflow-x: auto;
+}
 .doc a {
   color: var(--color-volt);
   text-decoration: underline;
