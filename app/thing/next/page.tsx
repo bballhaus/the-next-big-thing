@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { ACCESS_COOKIE, hasAccess } from "@/lib/access";
 import { reveal } from "@/lib/reveal";
@@ -21,6 +22,7 @@ export default function Next() {
 }
 
 async function Vault() {
+  await connection();
   const jar = await cookies();
   if (!(await hasAccess(jar.get(ACCESS_COOKIE)?.value))) redirect("/");
   if (!(await hasAccess(jar.get(VAULT_COOKIE)?.value, undefined, "vault")))
