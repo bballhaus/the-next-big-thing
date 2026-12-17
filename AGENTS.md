@@ -1,6 +1,6 @@
 # the-next-big-thing
 
-A teaser site for a project in stealth. The home page is the public teaser. A hidden button (the blinking cursor) opens a passcode prompt, and the right passcode leads to `/thing`, where the project will be built.
+A teaser site for a project in stealth. The home page is the public teaser. A hidden button (the blinking cursor) opens a passcode prompt styled as a CS107 `login()` that uses `gets()`. The real passcode or a matching buffer overflow leads to `/thing`, where the project will be built.
 
 ## Commands
 
@@ -12,7 +12,8 @@ A teaser site for a project in stealth. The home page is the public teaser. A hi
 ## Map
 
 - `app/page.tsx`: the teaser. `app/terminal.tsx`: the hidden cursor button and the passcode prompt.
-- `app/actions.ts`: `unlock` checks the passcode and sets the access cookie; `lock` clears it.
+- `app/actions.ts`: `unlock` runs the overflow, else checks the passcode, then sets the access cookie; `lock` clears it.
+- `lib/overflow.ts`: the simulated stack frame (`guess[16]`, `password[16]`, canary) and the `printf`-style byte parser. Always run it on the server; the browser only shows its result.
 - `lib/access.ts`: passcode comparison and the signed access cookie.
 - `proxy.ts`: sends anyone without the cookie away from `/thing`. `app/thing/page.tsx` checks again.
 - `app/globals.css`: the look: noise, scanlines, glitch headline, redaction bars.

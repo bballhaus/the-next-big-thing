@@ -8,18 +8,33 @@ import {
   createAccessToken,
   passcodeMatches,
 } from "@/lib/access";
+import { MAX_INPUT, runLogin } from "@/lib/overflow";
 
-export type UnlockState = { denied: boolean; attempt: number };
+export type UnlockState = {
+  denied: boolean;
+  attempt: number;
+  crash?: "smashed";
+  frame?: number[];
+};
 
 export async function unlock(
   prev: UnlockState,
   formData: FormData,
 ): Promise<UnlockState> {
-  const input = String(formData.get("passcode") ?? "").slice(0, 256);
-  if (!(await passcodeMatches(input))) {
+  const input = String(formData.get("passcode") ?? "").slice(0, MAX_INPUT);
+  const run = runLogin(input);
+  const viaOverflow = run.outcome === "overwritten";
+
+  if (!viaOverflow && !(await passcodeMatches(input))) {
     await new Promise((resolve) => setTimeout(resolve, 900));
-    return { denied: true, attempt: prev.attempt + 1 };
+    return {
+      denied: true,
+      attempt: prev.attempt + 1,
+      crash: run.outcome === "smashed" ? "smashed" : undefined,
+      frame: run.outcome === "mismatch" ? run.frame : undefined,
+    };
   }
+
   (await cookies()).set(ACCESS_COOKIE, await createAccessToken(), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -27,7 +42,7 @@ export async function unlock(
     maxAge: ACCESS_MAX_AGE,
     path: "/",
   });
-  redirect("/thing");
+  redirect(viaOverflow ? "/thing?via=overflow" : "/thing");
 }
 
 export async function lock() {

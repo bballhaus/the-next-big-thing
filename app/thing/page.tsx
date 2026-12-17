@@ -10,17 +10,22 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function Thing() {
+export default function Thing({ searchParams }: PageProps<"/thing">) {
   return (
     <Suspense fallback={null}>
-      <Vault />
+      <Vault searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Vault() {
+async function Vault({
+  searchParams,
+}: {
+  searchParams: PageProps<"/thing">["searchParams"];
+}) {
   const token = (await cookies()).get(ACCESS_COOKIE)?.value;
   if (!(await hasAccess(token))) redirect("/");
+  const forged = (await searchParams).via === "overflow";
 
   return (
     <main className="relative flex min-h-screen flex-col justify-between overflow-hidden px-6 py-8 sm:px-12 sm:py-10">
@@ -28,7 +33,7 @@ async function Vault() {
         <span>tnbt // file 001</span>
         <span className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-acid" />
-          clearance: confirmed
+          clearance: {forged ? "forged" : "confirmed"}
         </span>
       </header>
 
@@ -40,6 +45,12 @@ async function Vault() {
           Access Granted
         </h1>
         <p className="max-w-2xl font-mono text-base leading-relaxed text-white/70 sm:text-lg">
+          {forged && (
+            <span className="text-acid">
+              &gt; password overwritten. nice overflow.
+              <br />
+            </span>
+          )}
           You&apos;re early. The thing is being built behind this door.
           <br />
           Check back soon.

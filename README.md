@@ -2,7 +2,7 @@
 
 Something is coming.
 
-A teaser site with a hidden way in. Click the blinking cursor on the home page, type the passcode, and you land on `/thing`, where the new project will live.
+A teaser site with a hidden way in. Click the blinking cursor on the home page and you get a fake CS107 `login()` that reads your guess with `gets()`. Type the real passcode, or overflow `guess[16]` into `password[16]` to replace the password with your own, and you land on `/thing`, where the new project will live.
 
 ## Run it
 
@@ -20,6 +20,18 @@ Open http://localhost:3000.
 - A correct passcode sets an `httpOnly` cookie signed with `THING_SESSION_SECRET` (HMAC-SHA256, 7 days).
 - `proxy.ts` and `app/thing/page.tsx` both check that cookie before showing `/thing`. Without it you are sent back to `/`.
 - If either env var is missing, every passcode is refused.
+
+## The overflow
+
+`lib/overflow.ts` replays the C program byte by byte on the server: `guess[16]` sits right below `password[16]`, and a stack canary sits after that. Input is read like `printf`, so `\x00` and `\0` become bytes.
+
+- Under 16 bytes, the guess fits and only the real passcode works.
+- From 16 to 31 bytes, the guess spills into `password`. If the two C strings then match and aren't empty, you're in. For example: `hunter2\0AAAAAAAAhunter2`.
+- At 32 bytes or more, the write hits the canary and the program dies with `*** stack smashing detected ***`.
+
+Hints: `$ cat login.c` in the prompt shows the source and the addresses from `gdb`, a failed overflow prints the stack frame, three misses give a nudge, and the browser console has a message.
+
+An overflow only lets that visitor in. It never changes `THING_PASSCODE`.
 
 ## Deploy
 
