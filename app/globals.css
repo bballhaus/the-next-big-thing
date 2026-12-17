@@ -159,28 +159,12 @@ body {
   }
 }
 
-.shake {
-  animation: shake 0.4s;
-}
-
-@keyframes shake {
-  20%,
-  60% {
-    transform: translateX(-8px);
-  }
-  40%,
-  80% {
-    transform: translateX(8px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .noise::before,
   .glitch::before,
   .glitch::after,
   .cursor-blink,
-  .pulse-dot,
-  .shake {
+  .pulse-dot {
     animation: none;
   }
 }

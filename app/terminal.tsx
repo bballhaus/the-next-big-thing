@@ -29,6 +29,7 @@ export function Terminal() {
 function PasscodePrompt({ onClose }: { onClose: () => void }) {
   const [state, formAction, pending] = useActionState(unlock, initialState);
   const inputRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -37,9 +38,14 @@ function PasscodePrompt({ onClose }: { onClose: () => void }) {
   }, [onClose]);
 
   useEffect(() => {
-    if (state.denied && inputRef.current) {
-      inputRef.current.value = "";
-      inputRef.current.focus();
+    if (!state.denied || !inputRef.current) return;
+    inputRef.current.value = "";
+    inputRef.current.focus();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      formRef.current?.animate(
+        [0, -8, 8, -8, 8, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+        400,
+      );
     }
   }, [state]);
 
@@ -49,10 +55,10 @@ function PasscodePrompt({ onClose }: { onClose: () => void }) {
       onClick={onClose}
     >
       <form
-        key={state.attempt}
+        ref={formRef}
         action={formAction}
         onClick={(e) => e.stopPropagation()}
-        className={`w-full max-w-md border border-acid/40 bg-black p-6 font-mono text-sm shadow-[0_0_40px_-10px] shadow-acid/40 ${state.denied ? "shake" : ""}`}
+        className="w-full max-w-md border border-acid/40 bg-black p-6 font-mono text-sm shadow-[0_0_40px_-10px] shadow-acid/40"
       >
         <p className="mb-4 text-xs tracking-[0.3em] text-white/40 uppercase">
           tnbt secure shell // v0.1
