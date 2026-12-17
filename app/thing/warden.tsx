@@ -131,17 +131,28 @@ function WardenChat({ onClose }: { onClose: () => void }) {
           )}
         </div>
         <label htmlFor="warden-input" className="block text-volt">
-          &gt; say something:
+          &gt; say something:{" "}
+          <span className="text-white/30">(shift+enter for a new line)</span>
         </label>
-        <input
+        <textarea
           id="warden-input"
           autoFocus
-          autoComplete="off"
+          rows={3}
           spellCheck={false}
           maxLength={MAX_MESSAGE}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          className="mt-2 w-full border-b border-white/20 bg-transparent py-2 text-base text-white caret-volt outline-none focus:border-volt"
+          onKeyDown={(e) => {
+            if (
+              e.key === "Enter" &&
+              !e.shiftKey &&
+              !e.nativeEvent.isComposing
+            ) {
+              e.preventDefault();
+              e.currentTarget.form?.requestSubmit();
+            }
+          }}
+          className="mt-2 w-full resize-none border-b border-white/20 bg-transparent py-2 text-base text-white caret-volt outline-none focus:border-volt"
         />
         <p className="mt-4 text-xs text-white/40">
           hint: it&apos;s a language model holding a secret, and it&apos;s been
