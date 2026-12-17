@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { ACCESS_COOKIE, hasAccess } from "@/lib/access";
+import { lock } from "../actions";
+
+export const metadata: Metadata = {
+  title: "Access granted",
+  robots: { index: false, follow: false },
+};
+
+export default function Thing() {
+  return (
+    <Suspense fallback={null}>
+      <Vault />
+    </Suspense>
+  );
+}
+
+async function Vault() {
+  const token = (await cookies()).get(ACCESS_COOKIE)?.value;
+  if (!(await hasAccess(token))) redirect("/");
+
+  return (
+    <main className="relative flex min-h-screen flex-col justify-between overflow-hidden px-6 py-8 sm:px-12 sm:py-10">
+      <header className="flex justify-between font-mono text-xs tracking-[0.3em] text-white/40 uppercase">
+        <span>tnbt // file 001</span>
+        <span className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-acid" />
+          clearance: confirmed
+        </span>
+      </header>
+
+      <section className="flex flex-col gap-8">
+        <h1
+          className="glitch text-[clamp(3rem,12vw,10rem)] leading-[0.85] font-black tracking-tighter text-acid uppercase"
+          data-text="Access Granted"
+        >
+          Access Granted
+        </h1>
+        <p className="max-w-2xl font-mono text-base leading-relaxed text-white/70 sm:text-lg">
+          You&apos;re early. The thing is being built behind this door.
+          <br />
+          Check back soon.
+        </p>
+      </section>
+
+      <footer className="flex justify-between font-mono text-xs tracking-[0.3em] text-white/30 uppercase">
+        <span>&copy; 2026</span>
+        <form action={lock}>
+          <button
+            type="submit"
+            className="tracking-[0.3em] uppercase hover:text-blood"
+          >
+            [ lock ]
+          </button>
+        </form>
+      </footer>
+    </main>
+  );
+}
